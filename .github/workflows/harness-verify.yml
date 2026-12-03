@@ -22,7 +22,7 @@ permissions: {}
 
 jobs:
   harness-verify:
-    uses: netresearch/.github/.github/workflows/script-check.yml@main
+    uses: lufox-digital/.github/.github/workflows/script-check.yml@main
     permissions:
       contents: read
     with:
@@ -33,7 +33,7 @@ jobs:
   # TER artifact cannot silently regain files. It compares against the committed
   # Build/TailorDefaults-1.7.0.php snapshot and needs no tailor installation.
   tailor-excludes:
-    uses: netresearch/.github/.github/workflows/script-check.yml@main
+    uses: lufox-digital/.github/.github/workflows/script-check.yml@main
     permissions:
       contents: read
     with:
