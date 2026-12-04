@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Makefile Integration Complete
 
 ## Summary
 
-The t3x-nr-temporal-cache extension now includes a complete Makefile following the Netresearch pattern, providing a standardized command interface for development and testing.
+The t3x-nr-temporal-cache extension now includes a complete Makefile following the Lufox pattern, providing a standardized command interface for development and testing.
 
 ## What Was Added
 
@@ -156,7 +156,7 @@ The enhancement package is ready for contribution:
 
 1. **Review files**: `/tmp/typo3-ddev-skill-enhancement/`
 2. **Follow guide**: `CONTRIBUTION_GUIDE.md` has step-by-step instructions
-3. **Fork repository**: https://github.com/netresearch/typo3-ddev-skill
+3. **Fork repository**: https://github.com/lufox-digital/typo3-ddev-skill
 4. **Create PR**: Use template in CONTRIBUTION_GUIDE.md
 
 ## Customization
@@ -174,7 +174,7 @@ Keep core targets (up, start, test, lint, ci) unchanged for consistency.
 
 ## Pattern Compliance
 
-✅ Follows Netresearch pattern from [t3x-rte_ckeditor_image](https://github.com/netresearch/t3x-rte_ckeditor_image/blob/main/Makefile)
+✅ Follows Lufox pattern from [t3x-rte_ckeditor_image](https://github.com/lufox-digital/t3x-rte_ckeditor_image/blob/main/Makefile)
 ✅ Uses AWK-based help generation
 ✅ Proper .PHONY declarations
 ✅ .DEFAULT_GOAL := help
@@ -202,7 +202,7 @@ Keep core targets (up, start, test, lint, ci) unchanged for consistency.
 
 ✅ **Single Command Setup** - `make up` does everything
 ✅ **Discoverability** - `make help` shows all commands
-✅ **Consistency** - Same pattern as other Netresearch extensions
+✅ **Consistency** - Same pattern as other Lufox extensions
 ✅ **CI Integration** - Standardized `make ci` command
 ✅ **Extension Commands** - Easy access to temporal cache CLI
 ✅ **Developer Experience** - Professional, familiar interface

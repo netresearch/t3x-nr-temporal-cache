@@ -13,18 +13,18 @@
         "content",
         "publication"
     ],
-    "homepage": "https://github.com/netresearch/t3x-nr-temporal-cache",
+    "homepage": "https://github.com/lufox-digital/t3x-nr-temporal-cache",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
-            "name": "Netresearch",
+            "name": "Lufox",
             "role": "Developer",
-            "homepage": "https://www.netresearch.de"
+            "homepage": "https://www.lufox.de/"
         }
     ],
     "support": {
-        "issues": "https://github.com/netresearch/t3x-nr-temporal-cache/issues",
-        "source": "https://github.com/netresearch/t3x-nr-temporal-cache"
+        "issues": "https://github.com/lufox-digital/t3x-nr-temporal-cache/issues",
+        "source": "https://github.com/lufox-digital/t3x-nr-temporal-cache"
     },
     "require": {
         "php": "^8.1",

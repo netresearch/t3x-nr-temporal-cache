@@ -1,5 +1,5 @@
 ..  SPDX-License-Identifier: CC-BY-4.0
-..  SPDX-FileCopyrightText: Netresearch DTT GmbH
+..  SPDX-FileCopyrightText: Lufox Digital GmbH
 
 .. include:: /Includes.rst.txt
 
@@ -604,5 +604,5 @@ Next steps
 - :ref:`performance-considerations` — configuration trade-offs
 - :ref:`configuration` — every option in detail
 - :ref:`phases` — where this approach sits relative to a core solution
-- `Source code <https://github.com/netresearch/t3x-nr-temporal-cache>`__
+- `Source code <https://github.com/lufox-digital/t3x-nr-temporal-cache>`__
 - `Forge #14277 <https://forge.typo3.org/issues/14277>`__ — the core issue

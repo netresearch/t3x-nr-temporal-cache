@@ -1,16 +1,16 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Temporal Cache Management for TYPO3
 
-[![CI](https://github.com/netresearch/t3x-nr-temporal-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/netresearch/t3x-nr-temporal-cache/actions/workflows/ci.yml)
+[![CI](https://github.com/lufox-digital/t3x-nr-temporal-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/t3x-nr-temporal-cache/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/netresearch/t3x-nr-temporal-cache/graph/badge.svg)](https://codecov.io/gh/netresearch/t3x-nr-temporal-cache)
 [![TYPO3 12](https://img.shields.io/badge/TYPO3-12-orange.svg)](https://get.typo3.org/version/12)
 [![TYPO3 13](https://img.shields.io/badge/TYPO3-13-orange.svg)](https://get.typo3.org/version/13)
 [![TYPO3 14](https://img.shields.io/badge/TYPO3-14-orange.svg)](https://get.typo3.org/version/14)
-[![Version](https://img.shields.io/badge/version-1.0.4-blue.svg)](https://github.com/netresearch/t3x-nr-temporal-cache/releases)
-[![License](https://img.shields.io/github/license/netresearch/t3x-nr-temporal-cache)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.4-blue.svg)](https://github.com/lufox-digital/t3x-nr-temporal-cache/releases)
+[![License](https://img.shields.io/github/license/lufox-digital/t3x-nr-temporal-cache)](LICENSE)
 
-Automatic cache invalidation for time-based content, developed by [Netresearch DTT GmbH](https://www.netresearch.de/).
+Automatic cache invalidation for time-based content, developed by [Lufox Digital GmbH](https://www.lufox.de/).
 
 **Addresses [TYPO3 Forge Issue #14277](https://forge.typo3.org/issues/14277)**: "Start/Stop time for pages is ignored in standard menu objects", reported in 2004 and still open.
 
@@ -138,7 +138,7 @@ The extension key `nr_temporal_cache` is registered in TER; version 1.0.0 is pub
 
 ### Manual
 
-1. Download from [GitHub](https://github.com/netresearch/t3x-nr-temporal-cache)
+1. Download from [GitHub](https://github.com/lufox-digital/t3x-nr-temporal-cache)
 2. Extract to `typo3conf/ext/nr_temporal_cache/`
 3. Activate in Extension Manager
 
@@ -409,24 +409,24 @@ CI runs code style, PHPStan and Rector, plus the unit and functional suites acro
 
 ## Governance and policies
 
-This extension follows the organisation-wide Netresearch policies:
+This extension follows the organisation-wide Lufox policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and conflicts resolved.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and excluded work for the next twelve months.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which vulnerability, licence and static-analysis findings must be fixed, by when, and how exceptions are recorded.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): where CI and release credentials are stored, who may use them, how committed secrets are detected, and when secrets are rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): the people and teams with administrative or write access to this repository.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and conflicts resolved.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and excluded work for the next twelve months.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which vulnerability, licence and static-analysis findings must be fixed, by when, and how exceptions are recorded.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): where CI and release credentials are stored, who may use them, how committed secrets are detected, and when secrets are rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): the people and teams with administrative or write access to this repository.
 
 Checks that run on every pull request in this repository:
 
-- `.github/workflows/checks.yml`: Composer Audit (fails on an advisory for an installed package; `composer.json` lists the one advisory it ignores and why) and Opengrep SAST (fails a pull request as the [organisation rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast) sets out), both through `typo3-ci-workflows`' `security.yml`; Dependency Review (fails on newly added dependencies with a vulnerability of severity high or higher); PHP License Audit (`license-check.yml`, fails when `composer licenses` reports a dependency licence of `SSPL`, `BSL` or `BUSL`, or an `SSPL-` or `BUSL-` identifier of any version; `BSL-1.0` passes); CodeQL with `languages: auto`, which covers `Resources/Public/JavaScript/` (CodeQL has no PHP analysis; PHPStan and Opengrep cover the PHP code); Betterleaks secret scanning; zizmor for the workflow files; the pull request quality check (`pr-quality`); the aggregate gate `All security checks`, which fails when any of these jobs fails. The fuzz job looks for `Build/phpunit.xml`, which does not exist here, and is skipped.
+- `.github/workflows/checks.yml`: Composer Audit (fails on an advisory for an installed package; `composer.json` lists the one advisory it ignores and why) and Opengrep SAST (fails a pull request as the [organisation rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast) sets out), both through `typo3-ci-workflows`' `security.yml`; Dependency Review (fails on newly added dependencies with a vulnerability of severity high or higher); PHP License Audit (`license-check.yml`, fails when `composer licenses` reports a dependency licence of `SSPL`, `BSL` or `BUSL`, or an `SSPL-` or `BUSL-` identifier of any version; `BSL-1.0` passes); CodeQL with `languages: auto`, which covers `Resources/Public/JavaScript/` (CodeQL has no PHP analysis; PHPStan and Opengrep cover the PHP code); Betterleaks secret scanning; zizmor for the workflow files; the pull request quality check (`pr-quality`); the aggregate gate `All security checks`, which fails when any of these jobs fails. The fuzz job looks for `Build/phpunit.xml`, which does not exist here, and is skipped.
 - `.github/workflows/ci.yml`: PHP lint, code style (`Build/.php-cs-fixer.php`), PHPStan (`Build/phpstan.neon`, and, advisory by default, once more against the newest PHPUnit as `PHPStan (unpinned PHPUnit)`), Rector, the unit and functional (SQLite) suites with coverage uploaded to Codecov, and the documentation rendering of `Documentation/`, across the PHP and TYPO3 matrix in [Compatibility](#compatibility), summarised by the aggregate gate `ci / All CI checks`.
 - `.github/workflows/harness-verify.yml`: `Build/Scripts/verify-harness.sh` and `Build/Scripts/verify-tailor-excludes.php`.
-- `.github/workflows/check-template-drift.yml`: the `.github/` files that the `typo3-extension` template in `netresearch/.github` manages, except those `.github/template.yaml` lists as intentional drift.
+- `.github/workflows/check-template-drift.yml`: the `.github/` files that the `typo3-extension` template in `lufox-digital/.github` manages, except those `.github/template.yaml` lists as intentional drift.
 
 ## Support & Issues
 
-- **Issues**: [GitHub Issues](https://github.com/netresearch/t3x-nr-temporal-cache/issues)
+- **Issues**: [GitHub Issues](https://github.com/lufox-digital/t3x-nr-temporal-cache/issues)
 - **Forge**: [TYPO3 Forge #14277](https://forge.typo3.org/issues/14277)
 - **Documentation**: [`Documentation/`](Documentation/) in this repository
 
@@ -440,7 +440,7 @@ GPL-2.0-or-later - See [LICENSE](LICENSE) file
 
 ## Credits
 
-**Developed by**: [Netresearch DTT GmbH](https://www.netresearch.de/)
+**Developed by**: [Lufox Digital GmbH](https://www.lufox.de/)
 
 **Addresses**: TYPO3 Forge Issue [#14277](https://forge.typo3.org/issues/14277), reported 2004-08-20 and still open
 

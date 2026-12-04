@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- Managed by agent: keep sections and order; edit content, not structure.
 Last updated: 2026-08-19 -->
 
@@ -11,12 +11,12 @@ All workflows are thin callers of shared reusables — logic, pinning, and harde
 
 | File | Calls | Purpose |
 |------|-------|---------|
-| `ci.yml` | `netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main` | Test matrix PHP 8.1–8.6 × TYPO3 ^12.4/^13.4/^14.3 (with excludes), functional tests on |
-| `checks.yml` | `netresearch/typo3-ci-workflows` + `netresearch/.github` reusables | security, betterleaks, zizmor, fuzz, license-check, CodeQL, scorecard, dependency-review, pr-quality + local gate job |
-| `harness-verify.yml` | `netresearch/.github/.github/workflows/script-check.yml@main` | Agent-harness consistency (`Build/Scripts/verify-harness.sh`) |
-| `release.yml` | `netresearch/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main` | Extension release |
-| `crowdin-translations.yml` | `netresearch/typo3-ci-workflows/.github/workflows/crowdin-translations.yml@main` | Signed pull request from Crowdin's `l10n_main` branch; does nothing without that branch |
-| `auto-merge-deps.yml`, `labeler.yml`, `community.yml`, `check-template-drift.yml` | `netresearch/.github` reusables | Dependency auto-merge, labeling, stale/lock/greetings, template drift |
+| `ci.yml` | `lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main` | Test matrix PHP 8.1–8.6 × TYPO3 ^12.4/^13.4/^14.3 (with excludes), functional tests on |
+| `checks.yml` | `lufox-digital/typo3-ci-workflows` + `lufox-digital/.github` reusables | security, betterleaks, zizmor, fuzz, license-check, CodeQL, scorecard, dependency-review, pr-quality + local gate job |
+| `harness-verify.yml` | `lufox-digital/.github/.github/workflows/script-check.yml@main` | Agent-harness consistency (`Build/Scripts/verify-harness.sh`) |
+| `release.yml` | `lufox-digital/typo3-ci-workflows/.github/workflows/release-typo3-extension.yml@main` | Extension release |
+| `crowdin-translations.yml` | `lufox-digital/typo3-ci-workflows/.github/workflows/crowdin-translations.yml@main` | Signed pull request from Crowdin's `l10n_main` branch; does nothing without that branch |
+| `auto-merge-deps.yml`, `labeler.yml`, `community.yml`, `check-template-drift.yml` | `lufox-digital/.github` reusables | Dependency auto-merge, labeling, stale/lock/greetings, template drift |
 
 ## Workflow files
 
@@ -33,7 +33,7 @@ bash Build/Scripts/verify-harness.sh                      # What harness-verify 
 
 ## Workflow conventions
 
-- Never inline scripts that exist as reusables in `netresearch/.github` or `netresearch/typo3-ci-workflows`
+- Never inline scripts that exist as reusables in `lufox-digital/.github` or `lufox-digital/typo3-ci-workflows`
 - `permissions: {}` at workflow level; grant per job
 - Action version bumps arrive via Renovate — do not hand-pin new SHAs
 
@@ -55,5 +55,5 @@ bash Build/Scripts/verify-harness.sh                      # What harness-verify 
 
 ## When stuck
 
-- Reusable sources: https://github.com/netresearch/typo3-ci-workflows and https://github.com/netresearch/.github
+- Reusable sources: https://github.com/lufox-digital/typo3-ci-workflows and https://github.com/lufox-digital/.github
 - Root `../../AGENTS.md` for global rules
