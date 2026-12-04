@@ -26,7 +26,7 @@ All workflows are thin callers of shared reusables — logic, pinning, and harde
 ## Commands
 
 ```bash
-gh pr checks <nr> -R netresearch/t3x-nr-temporal-cache   # PR check status
+gh pr checks <nr> -R lufox-digital/t3x-nr-temporal-cache   # PR check status
 gh run watch <run-id>                                     # Follow a run
 bash Build/Scripts/verify-harness.sh                      # What harness-verify runs (exit 2 = warnings only, passes)
 ```
