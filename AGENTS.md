@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- Managed by agent: keep sections and order; edit content, not structure.
 Last updated: 2026-08-19 -->
 
@@ -102,7 +102,7 @@ docs/             # Agent-facing docs: ARCHITECTURE.md, exec-plans/
 - **TYPO3 Docs**: https://docs.typo3.org/
 - **Forge issue this extension addresses**: https://forge.typo3.org/issues/14277
 - **Rendered docs source**: `Documentation/` (`composer docs:render`)
-- **CI truth**: `.github/workflows/ci.yml` + `netresearch/typo3-ci-workflows` reusable
+- **CI truth**: `.github/workflows/ci.yml` + `lufox-digital/typo3-ci-workflows` reusable
 
 ## House Rules
 

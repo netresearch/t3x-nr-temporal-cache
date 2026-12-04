@@ -1,5 +1,5 @@
 ..  SPDX-License-Identifier: CC-BY-4.0
-..  SPDX-FileCopyrightText: Netresearch DTT GmbH
+..  SPDX-FileCopyrightText: Lufox Digital GmbH
 
 .. include:: /Includes.rst.txt
 
@@ -240,7 +240,7 @@ Collect before reporting:
    grep TemporalCache var/log/typo3_*.log | tail -50
 
 Report at `GitHub issues
-<https://github.com/netresearch/t3x-nr-temporal-cache/issues>`__ with the TYPO3
+<https://github.com/lufox-digital/t3x-nr-temporal-cache/issues>`__ with the TYPO3
 version, the extension version and the output above.
 
 Next steps

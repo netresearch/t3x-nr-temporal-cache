@@ -1,5 +1,5 @@
 ..  SPDX-License-Identifier: CC-BY-4.0
-..  SPDX-FileCopyrightText: Netresearch DTT GmbH
+..  SPDX-FileCopyrightText: Lufox Digital GmbH
 
 .. include:: /Includes.rst.txt
 
@@ -20,7 +20,7 @@ Temporal Cache Management
    en
 
 :Author:
-   Netresearch DTT GmbH
+   Lufox Digital GmbH
 
 :License:
    This document is published under the

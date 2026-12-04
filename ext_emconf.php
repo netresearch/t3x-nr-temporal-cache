@@ -2,16 +2,16 @@
 
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Temporal Cache Management',
     'description' => 'Automatic cache invalidation for time-based content (starttime/endtime). The default global scoping expires all page caches on every transition; read the Performance chapter before deployment.',
     'category' => 'fe',
-    'author' => 'Netresearch',
+    'author' => 'Lufox',
     'author_email' => '',
-    'author_company' => 'Netresearch DTT GmbH',
+    'author_company' => 'Lufox Digital GmbH',
     'state' => 'stable',
     'version' => '1.0.4',
     'constraints' => [

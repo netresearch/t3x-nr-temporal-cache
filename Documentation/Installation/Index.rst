@@ -1,5 +1,5 @@
 ..  SPDX-License-Identifier: CC-BY-4.0
-..  SPDX-FileCopyrightText: Netresearch DTT GmbH
+..  SPDX-FileCopyrightText: Lufox Digital GmbH
 
 .. include:: /Includes.rst.txt
 
@@ -90,7 +90,7 @@ Method 2: TER (Extension Repository)
 Method 3: Manual installation
 -----------------------------
 
-1. Download from `GitHub <https://github.com/netresearch/t3x-nr-temporal-cache/releases>`__
+1. Download from `GitHub <https://github.com/lufox-digital/t3x-nr-temporal-cache/releases>`__
 2. Extract to :file:`typo3conf/ext/nr_temporal_cache/` (classic mode) or
    :file:`packages/nr_temporal_cache/` (Composer mode)
 3. Activate in the Extension Manager
@@ -345,4 +345,4 @@ Next steps
 
 - :ref:`configuration` - Every setting and its default
 - :ref:`architecture` - How the listener, strategies and repository fit together
-- `GitHub issues <https://github.com/netresearch/t3x-nr-temporal-cache/issues>`__ - Report problems
+- `GitHub issues <https://github.com/lufox-digital/t3x-nr-temporal-cache/issues>`__ - Report problems

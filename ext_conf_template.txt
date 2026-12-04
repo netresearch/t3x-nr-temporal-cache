@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 # cat=scoping/enable/10; type=options[global,per-page,per-content]; label=Scoping Strategy: Which caches to invalidate when temporal transitions occur
 scoping.strategy = global
