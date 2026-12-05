@@ -42,7 +42,7 @@ composer docs:clean    # Remove the generated output
 - [ ] `composer docs:render` completes without warnings
 - [ ] New pages referenced from the relevant toctree (`Index.rst` or chapter index)
 - [ ] Screenshots (if any) stored under the chapter they document
-- [ ] No CLAUDE.md symlink added in this directory (the docs renderer rejects symlinks — the local CLAUDE.md is a regular file on purpose)
+- [ ] No symlink added in this directory (the docs renderer rejects symlinks)
 
 ## Examples
 
