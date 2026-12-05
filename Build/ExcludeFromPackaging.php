@@ -70,7 +70,6 @@ return [
         // Tests/ and elsewhere too, which is intended — the suffix match on the
         // basename cannot be scoped to the root anyway.
         'AGENTS.md',
-        'CLAUDE.md',
         // Local development only: the DDEV landing page, the container
         // healthcheck endpoint (answered from DocumentRoot /var/www/html by
         // the customised .ddev/apache/apache-site.conf, which drops the stock
