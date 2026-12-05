@@ -1,0 +1,1 @@
+- The backend icons use the Lufox blue `#2563EB` instead of the Netresearch teal `#2F99A4`. The module icon reads its accent from `--lx-icon-accent` instead of `--nr-icon-accent`; the legacy module icon and the extension icon are fixed blue Lufox tiles.
