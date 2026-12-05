@@ -1,0 +1,1 @@
+- The DDEV landing page (`index.html`) and the documentation start page (`Documentation/index.html`) use the Lufox design: Lufox logo, palette, Manrope and IBM Plex fonts, Material Symbols Rounded icons and a footer with Impressum and Datenschutz.

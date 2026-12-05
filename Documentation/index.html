@@ -5,219 +5,279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>TYPO3 Temporal Cache - Documentation</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22289%22%20height%3D%22335%22%20viewBox%3D%2277.3%2053.3%20289.3%20335.4%22%3E%3Cpath%20fill%3D%22%232563EB%22%20d%3D%22M163.4742%2C360.0033l32.4265%2C27.209c1.0806.9067%2C2.4461%2C1.4037%2C3.8567%2C1.4037h44.1891c1.4106%2C0%2C2.7761-.497%2C3.8567-1.4037l112.4702-94.3735c2.1456-1.8003.8725-5.2981-1.9284-5.2981h-111.8068c-1.4106%2C0-2.7761.497-3.8567%2C1.4037l-79.2073%2C66.4626c-1.4289%2C1.1989-1.4289%2C3.3973%2C0%2C4.5963h0Z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%232563EB%22%20d%3D%22M366.4276%2C56.3897c0-2.5488-2.9774-3.9365-4.9293-2.2974l-111.5565%2C93.6793c-1.0808.9077-2.4471%2C1.4052-3.8585%2C1.4052h-48.4146c-1.4114%2C0-2.7776-.4976-3.8585-1.4052L82.2537%2C54.0923c-1.9519-1.6391-4.9293-.2515-4.9293%2C2.2974v228.5812c0%2C1.7736.7847%2C3.4562%2C2.1433%2C4.5963l57.9059%2C48.5887c1.1152.9359%2C2.7415.9359%2C3.8567%2C0l194.6676-163.345h-.0319l28.486-23.9026c1.3425-1.1264%2C2.0772-2.89%2C2.0752-4.9809l-.0172-17.6837h.0172V56.3898h.0004Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">
+    <!-- Internal DDEV page: fonts come from Google Fonts. Self-host them before this page is published. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24..48,400,1,0&display=swap" rel="stylesheet">
     <style>
+        /* Lufox design tokens (lufox-branding skill, Lufox Design System 2026-11-16) */
+        :root {
+            --lx-surface-100: #F5F3EE;
+            --lx-surface-000: #FFFFFF;
+            --lx-surface-inverse: #15171C;
+            --lx-ink: #15171C;
+            --lx-ink-muted: #3D4048;
+            --lx-ink-subtle: #5F626A;
+            --lx-brand-blue: #2563EB;
+            --lx-brand-blue-light: #60A5FA;
+            --lx-on-blue: #FFFFFF;
+            --lx-focus-ring: #2563EB;
+            --lx-ring-hover: inset 0 0 0 1.5px #15171C;
+            --lx-font-display: Manrope, "Helvetica Neue", Arial, sans-serif;
+            --lx-font-text: "IBM Plex Sans", system-ui, sans-serif;
+            --lx-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+            --lx-ease: cubic-bezier(.7, 0, .2, 1);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --lx-surface-100: #15171C;
+                --lx-surface-000: #1F2228;
+                --lx-surface-inverse: #F5F3EE;
+                --lx-ink: #F5F3EE;
+                --lx-ink-muted: #C5C7CC;
+                --lx-ink-subtle: #9A9DA4;
+                --lx-focus-ring: #60A5FA;
+                --lx-ring-hover: inset 0 0 0 1.5px #F5F3EE;
+            }
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Open Sans', sans-serif;
-            line-height: 1.6;
-            color: #585961;
-            background: #2F99A4;
-            min-height: 100vh;
-            padding: 20px;
+            font: 400 18px/1.6 var(--lx-font-text);
+            color: var(--lx-ink);
+            background: var(--lx-surface-100);
+            -webkit-font-smoothing: antialiased;
         }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: #fff;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,.3);
-            overflow: hidden;
-        }
-        .header {
-            background: #fff;
-            color: #585961;
-            padding: 40px 40px 30px 40px;
-            border-bottom: 3px solid #2F99A4;
-        }
+        a:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .header { padding: 32px 0 48px; }
+        .logo { display: inline-block; height: 32px; }
+        .logo svg { height: 100%; width: auto; display: block; }
+        .logo--dark { display: none; }
         .header h1 {
-            font-family: 'Raleway', sans-serif;
-            font-size: 2.2em;
-            margin-bottom: 10px;
-            font-weight: 700;
-            color: #585961;
+            margin-top: 48px;
+            font: 800 clamp(38px, 4.6vw, 64px)/1.12 var(--lx-font-display);
+            letter-spacing: -.03em;
+            text-wrap: balance;
         }
-        .header p {
-            font-size: 1.1em;
-            color: #585961;
+        .header .lead {
+            margin-top: 16px;
+            max-width: 68ch;
+            font: 600 clamp(22px, 2.2vw, 30px)/1.3 var(--lx-font-display);
+            letter-spacing: -.01em;
+            color: var(--lx-ink-muted);
         }
-        .content {
-            padding: 40px;
+        .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+        .tag {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 4px;
+            font: 500 16px/1 var(--lx-font-text);
+            color: var(--lx-ink);
+            background: var(--lx-surface-000);
         }
-        .section {
-            margin-bottom: 40px;
+        .section { padding: 48px 0; }
+        .eyebrow {
+            display: block;
+            margin-bottom: 14px;
+            font: 700 clamp(20px, 1.8vw, 24px)/1.2 var(--lx-font-display);
+            letter-spacing: -.005em;
         }
         .section h2 {
-            font-family: 'Raleway', sans-serif;
-            color: #585961;
-            font-size: 1.6em;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #2F99A4;
+            margin-bottom: 32px;
+            font: 800 clamp(38px, 4.6vw, 64px)/1.12 var(--lx-font-display);
+            letter-spacing: -.03em;
+            text-wrap: balance;
         }
-        .doc-list {
-            display: grid;
-            gap: 15px;
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 32px;
+            border-radius: 4px;
+            background: var(--lx-surface-000);
+            transition: box-shadow .25s ease;
         }
-        .doc-item {
-            background: #f7fafc;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #2F99A4;
-            transition: transform .2s, box-shadow .2s;
+        .card:hover { box-shadow: var(--lx-ring-hover); }
+        .card h3 {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font: 700 clamp(22px, 2vw, 28px)/1.2 var(--lx-font-display);
+            letter-spacing: -.015em;
         }
-        .doc-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(47,153,164,.2);
-        }
-        .doc-item h3 {
-            font-family: 'Raleway', sans-serif;
-            color: #2F99A4;
-            font-size: 1.2em;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        .doc-item p {
-            color: #585961;
-            margin-bottom: 10px;
-            font-size: .95em;
-        }
-        .doc-item a {
-            color: #2F99A4;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: .9em;
-        }
-        .doc-item a:hover {
-            text-decoration: underline;
-        }
-        .badge {
-            display: inline-block;
-            background: #2F99A4;
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: .75em;
-            font-weight: 600;
-            margin-left: 8px;
+        .card p { font-size: 16px; color: var(--lx-ink-muted); }
+        .icon {
+            font-family: 'Material Symbols Rounded', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 40;
+            font-size: 40px;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            overflow: hidden;
+            color: var(--lx-ink);
+            font-feature-settings: 'liga';
+            flex: none;
         }
         .footer {
-            background: #585961;
-            color: #fff;
-            padding: 30px;
-            text-align: center;
-            font-size: .9em;
+            margin-top: 48px;
+            padding: 48px 0;
+            background: #15171C;
+            color: #F5F3EE;
+            font-size: 16px;
         }
-        .footer a {
-            color: #2F99A4;
+        .footer .logo { height: 24px; display: inline-block; }
+        .footer .line { margin-top: 24px; font: 500 16px/1.4 var(--lx-font-mono); }
+        .footer .legal { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; color: #9A9DA4; }
+        .footer a { color: #9A9DA4; text-decoration: none; }
+        .footer a:hover { color: #60A5FA; }
+        .footer a:focus-visible { outline-color: #60A5FA; }
+        .doc-list { display: grid; gap: 16px; }
+        .card .tag { background: var(--lx-surface-100); }
+        /* Text link: the label rolls up on hover */
+        .roll {
+            display: block;
+            align-self: flex-start;
+            height: 1.25em;
+            overflow: hidden;
+            font: 600 16px/1.25 var(--lx-font-text);
+            color: var(--lx-ink);
             text-decoration: none;
-            font-weight: 600;
+            white-space: nowrap;
         }
-        .footer a:hover {
-            text-decoration: underline;
+        .roll > span { display: block; transition: transform .45s var(--lx-ease); }
+        .roll > span > span { display: block; }
+        .roll > span > span + span { color: var(--lx-brand-blue); }
+        .roll:hover > span, .roll:focus-visible > span { transform: translateY(-1.25em); }
+        @media (prefers-color-scheme: dark) {
+            .roll > span > span + span { color: var(--lx-brand-blue-light); }
+        }
+        @media (prefers-color-scheme: dark) {
+            .logo--light { display: none; }
+            .logo--dark { display: inline-block; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .card, .btn__fill, .btn__roll, .roll > span { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📚 TYPO3 Temporal Cache Documentation</h1>
-            <p>Complete guide to time-based caching for TYPO3 content elements</p>
+    <header class="header">
+        <div class="wrap">
+            <a href="https://www.lufox.de/" target="_blank">
+                <span class="logo logo--light"><svg role="img" aria-label="Lufox Digital GmbH" xmlns="http://www.w3.org/2000/svg" width="1340" height="335" viewBox="134.3 94.6 1340.4 335.4"><path fill="#000000" d="M220.4742,401.2969l32.4265,27.209c1.0806.9067,2.4461,1.4037,3.8567,1.4037h44.1891c1.4106,0,2.7761-.497,3.8567-1.4037l112.4702-94.3735c2.1456-1.8003.8725-5.2981-1.9284-5.2981h-111.8068c-1.4106,0-2.7761.497-3.8567,1.4037l-79.2073,66.4626c-1.4289,1.1989-1.4289,3.3973,0,4.5963h0Z"></path><path fill="#2563EB" d="M423.4276,97.6833c0-2.5488-2.9774-3.9365-4.9293-2.2974l-111.5565,93.6793c-1.0808.9077-2.4471,1.4052-3.8585,1.4052h-48.4146c-1.4114,0-2.7776-.4976-3.8585-1.4052l-111.5565-93.6793c-1.9519-1.6391-4.9293-.2515-4.9293,2.2974v228.5812c0,1.7736.7847,3.4562,2.1433,4.5963l57.9059,48.5887c1.1152.9359,2.7415.9359,3.8567,0l194.6676-163.345h-.0319l28.486-23.9026c1.3425-1.1264,2.0772-2.89,2.0752-4.9809l-.0172-17.6837h.0172v-71.854h.0004,0Z"></path><path fill="#000000" d="M557.3377,398.7805V132.1619h50.361v219.5899h114.7947v47.0287h-165.1559.0002Z"></path><path fill="#000000" d="M818.4426,399.3166c-15.0308,0-27.2824-2.5822-36.7484-7.7412-9.4708-5.1578-16.8384-11.6996-22.103-19.6204-5.268-7.9197-9.0263-16.1699-11.2731-24.7509-2.2499-8.5784-3.6119-16.4083-4.0832-23.4905-.4744-7.0798-.7101-12.2401-.7101-15.4805v-109.0837h48.9995v91.803c0,4.4416.2363,10.1117.7089,17.0111.4727,6.9019,1.9545,13.8319,4.4383,20.7906,2.4862,6.9612,6.5394,12.7805,12.1616,17.4603,5.6197,4.68,13.5821,7.0197,23.8792,7.0197,4.1403,0,8.5787-.6576,13.3144-1.9792,4.7313-1.3192,9.1695-3.8711,13.315-7.6513,4.1403-3.7802,7.5437-9.3597,10.2071-16.7403s3.994-17.069,3.994-29.0702l27.6958,13.3201c0,15.362-3.0796,29.7622-9.231,43.2015-6.1566,13.4407-15.4185,24.3004-27.7858,32.5808-12.3672,8.2802-27.9597,12.421-46.779,12.421v.0004h-.0002v-.0003h0ZM880.5786,399.2774v-66.1793h-6.0359v-133.4662h48.6444v199.6454h-42.6085Z"></path><path fill="#000000" d="M955.7965,239.0457v-38.8814h128.1254v38.8814h-128.1254ZM989.9674,398.7805v-195.6664c0-4.9697.1198-10.6071.3643-16.912.2408-6.3022,1.2418-12.667,3.0005-19.0943,1.7561-6.4239,5.0001-12.2429,9.7277-17.4573,6.0617-6.7877,12.6387-11.4245,19.7316-13.9107,7.0916-2.4837,13.97-3.8189,20.6393-4.0009,6.6653-.1816,12.3652-.273,17.093-.273h24.3672v40.0066h-22.5481c-7.7596,0-13.5201,1.9719-17.2758,5.9103-3.7596,3.9404-5.6379,8.6372-5.6379,14.093v207.3046h-49.4619Z"></path><path fill="#000000" d="M1185.7528,399.1749c-18.4122,0-34.5631-4.2092-48.4554-12.6227-13.8934-8.4146-24.7107-20.0291-32.4452-34.8444-7.7385-14.8117-11.6064-31.8438-11.6064-51.0972,0-19.4806,3.9525-36.6295,11.8601-51.4443,7.9052-14.8117,18.8069-26.3704,32.6991-34.6706,13.8934-8.3002,29.8752-12.4506,47.948-12.4506,18.4097,0,34.5902,4.2099,48.5411,12.6232,13.9486,8.4166,24.8208,20.0323,32.6144,34.8439,7.7936,14.8148,11.691,31.8474,11.691,51.0984,0,19.3673-3.9268,36.4581-11.7756,51.271-7.8512,14.8141-18.7505,26.3999-32.6991,34.757-13.951,8.3572-30.0739,12.5363-48.3719,12.5363h0ZM1185.7528,355.2527c14.7955,0,25.8381-5.1011,33.123-15.3033s10.9287-23.314,10.9287-39.339c0-16.6004-3.7014-29.8559-11.0978-39.7724-7.3989-9.9132-18.3829-14.8711-32.954-14.8711-10.0535,0-18.2982,2.3073-24.7365,6.9168-6.438,4.6127-11.2106,11.0102-14.3162,19.1948-3.1082,8.1864-4.6597,17.6974-4.6597,28.5319,0,16.7168,3.699,30.0012,11.0978,39.8581,7.3966,9.8557,18.2688,14.7842,32.6144,14.7842h.0002-.0001Z"></path><path fill="#000000" d="M1276.3661,398.7805l70.4316-100.4114-68.9718-98.2048h58.3899l39.4117,58.8492,38.6832-58.8492h58.3899l-68.9731,98.205,70.7974,100.4114h-58.3885l-40.5087-61.0568-40.8717,61.0568h-58.3899v-.0002Z"></path></svg></span>
+                <span class="logo logo--dark"><svg role="img" aria-label="Lufox Digital GmbH" xmlns="http://www.w3.org/2000/svg" width="1340" height="335" viewBox="134.3 94.6 1340.4 335.4"><path fill="#FFFFFF" d="M220.4742,401.2969l32.4265,27.209c1.0806.9067,2.4461,1.4037,3.8567,1.4037h44.1891c1.4106,0,2.7761-.497,3.8567-1.4037l112.4702-94.3735c2.1456-1.8003.8725-5.2981-1.9284-5.2981h-111.8068c-1.4106,0-2.7761.497-3.8567,1.4037l-79.2073,66.4626c-1.4289,1.1989-1.4289,3.3973,0,4.5963h0Z"></path><path fill="#2563EB" d="M423.4276,97.6833c0-2.5488-2.9774-3.9365-4.9293-2.2974l-111.5565,93.6793c-1.0808.9077-2.4471,1.4052-3.8585,1.4052h-48.4146c-1.4114,0-2.7776-.4976-3.8585-1.4052l-111.5565-93.6793c-1.9519-1.6391-4.9293-.2515-4.9293,2.2974v228.5812c0,1.7736.7847,3.4562,2.1433,4.5963l57.9059,48.5887c1.1152.9359,2.7415.9359,3.8567,0l194.6676-163.345h-.0319l28.486-23.9026c1.3425-1.1264,2.0772-2.89,2.0752-4.9809l-.0172-17.6837h.0172v-71.854h.0004Z"></path><path fill="#FFFFFF" d="M557.3377,398.7805V132.1619h50.361v219.5899h114.7947v47.0287h-165.1559.0002Z"></path><path fill="#FFFFFF" d="M818.4426,399.3166c-15.0308,0-27.2824-2.5822-36.7484-7.7412-9.4708-5.1578-16.8384-11.6996-22.103-19.6204-5.268-7.9197-9.0263-16.1699-11.2731-24.7509-2.2499-8.5784-3.6119-16.4083-4.0832-23.4905-.4744-7.0798-.7101-12.2401-.7101-15.4805v-109.0837h48.9995v91.803c0,4.4416.2363,10.1117.7089,17.0111.4727,6.9019,1.9545,13.8319,4.4383,20.7906,2.4862,6.9612,6.5394,12.7805,12.1616,17.4603,5.6197,4.68,13.5821,7.0197,23.8792,7.0197,4.1403,0,8.5787-.6576,13.3144-1.9792,4.7313-1.3192,9.1695-3.8711,13.315-7.6513,4.1403-3.7802,7.5437-9.3597,10.2071-16.7403s3.994-17.069,3.994-29.0702l27.6958,13.3201c0,15.362-3.0796,29.7622-9.231,43.2015-6.1566,13.4407-15.4185,24.3004-27.7858,32.5808-12.3672,8.2802-27.9597,12.421-46.779,12.421v.0004h-.0002v-.0003ZM880.5786,399.2774v-66.1793h-6.0359v-133.4662h48.6444v199.6454h-42.6085Z"></path><path fill="#FFFFFF" d="M955.7965,239.0457v-38.8814h128.1254v38.8814h-128.1254ZM989.9674,398.7805v-195.6664c0-4.9697.1198-10.6071.3643-16.912.2408-6.3022,1.2418-12.667,3.0005-19.0943,1.7561-6.4239,5.0001-12.2429,9.7277-17.4573,6.0617-6.7877,12.6387-11.4245,19.7316-13.9107,7.0916-2.4837,13.97-3.8189,20.6393-4.0009,6.6653-.1816,12.3652-.273,17.093-.273h24.3672v40.0066h-22.5481c-7.7596,0-13.5201,1.9719-17.2758,5.9103-3.7596,3.9404-5.6379,8.6372-5.6379,14.093v207.3046h-49.4619Z"></path><path fill="#FFFFFF" d="M1185.7528,399.1749c-18.4122,0-34.5631-4.2092-48.4554-12.6227-13.8934-8.4146-24.7107-20.0291-32.4452-34.8444-7.7385-14.8117-11.6064-31.8438-11.6064-51.0972,0-19.4806,3.9525-36.6295,11.8601-51.4443,7.9052-14.8117,18.8069-26.3704,32.6991-34.6706,13.8934-8.3002,29.8752-12.4506,47.948-12.4506,18.4097,0,34.5902,4.2099,48.5411,12.6232,13.9486,8.4166,24.8208,20.0323,32.6144,34.8439,7.7936,14.8148,11.691,31.8474,11.691,51.0984,0,19.3673-3.9268,36.4581-11.7756,51.271-7.8512,14.8141-18.7505,26.3999-32.6991,34.757-13.951,8.3572-30.0739,12.5363-48.3719,12.5363h0ZM1185.7528,355.2527c14.7955,0,25.8381-5.1011,33.123-15.3033s10.9287-23.314,10.9287-39.339c0-16.6004-3.7014-29.8559-11.0978-39.7724-7.3989-9.9132-18.3829-14.8711-32.954-14.8711-10.0535,0-18.2982,2.3073-24.7365,6.9168-6.438,4.6127-11.2106,11.0102-14.3162,19.1948-3.1082,8.1864-4.6597,17.6974-4.6597,28.5319,0,16.7168,3.699,30.0012,11.0978,39.8581,7.3966,9.8557,18.2688,14.7842,32.6144,14.7842h.0002-.0001Z"></path><path fill="#FFFFFF" d="M1276.3661,398.7805l70.4316-100.4114-68.9718-98.2048h58.3899l39.4117,58.8492,38.6832-58.8492h58.3899l-68.9731,98.205,70.7974,100.4114h-58.3885l-40.5087-61.0568-40.8717,61.0568h-58.3899v-.0002Z"></path></svg></span>
+            </a>
+            <h1>TYPO3 Temporal Cache Documentation</h1>
+            <p class="lead">Complete guide to time-based caching for TYPO3 content elements</p>
         </div>
+    </header>
 
-        <div class="content">
-            <div class="section">
-                <h2>Getting Started</h2>
-                <div class="doc-list">
-                    <div class="doc-item">
-                        <h3>Introduction <span class="badge">START HERE</span></h3>
-                        <p>Overview of the temporal_cache extension and its features</p>
-                        <a href="Introduction/">View Introduction →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>Installation Guide</h3>
-                        <p>Step-by-step installation instructions for TYPO3 v12 and v13</p>
-                        <a href="Installation/">View Installation →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>Configuration <span class="badge">IMPORTANT</span></h3>
-                        <p>Extension configuration options and TypoScript setup</p>
-                        <a href="Configuration.rst">View Configuration →</a>
-                    </div>
+    <main class="wrap">
+        <section class="section">
+            <span class="eyebrow">Start</span>
+            <h2>Getting Started</h2>
+            <div class="doc-list">
+                <div class="card">
+                    <h3>Introduction <span class="tag">START HERE</span></h3>
+                    <p>Overview of the temporal_cache extension and its features</p>
+                    <a class="roll" href="Introduction/"><span><span>View Introduction</span><span aria-hidden="true">View Introduction</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>Installation Guide</h3>
+                    <p>Step-by-step installation instructions for TYPO3 v12 and v13</p>
+                    <a class="roll" href="Installation/"><span><span>View Installation</span><span aria-hidden="true">View Installation</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>Configuration <span class="tag">IMPORTANT</span></h3>
+                    <p>Extension configuration options and TypoScript setup</p>
+                    <a class="roll" href="Configuration.rst"><span><span>View Configuration</span><span aria-hidden="true">View Configuration</span></span></a>
                 </div>
             </div>
+        </section>
 
-            <div class="section">
-                <h2>User Documentation</h2>
-                <div class="doc-list">
-                    <div class="doc-item">
-                        <h3>Administrator Guide</h3>
-                        <p>Backend module usage and content element management</p>
-                        <a href="Administrator/">View Administrator Guide →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>Backend Module</h3>
-                        <p>Detailed backend module documentation and features</p>
-                        <a href="Backend-Module.rst">View Backend Module →</a>
-                    </div>
+        <section class="section">
+            <span class="eyebrow">Use</span>
+            <h2>User Documentation</h2>
+            <div class="doc-list">
+                <div class="card">
+                    <h3>Administrator Guide</h3>
+                    <p>Backend module usage and content element management</p>
+                    <a class="roll" href="Administrator/"><span><span>View Administrator Guide</span><span aria-hidden="true">View Administrator Guide</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>Backend Module</h3>
+                    <p>Detailed backend module documentation and features</p>
+                    <a class="roll" href="Backend-Module.rst"><span><span>View Backend Module</span><span aria-hidden="true">View Backend Module</span></span></a>
                 </div>
             </div>
+        </section>
 
-            <div class="section">
-                <h2>Developer Documentation</h2>
-                <div class="doc-list">
-                    <div class="doc-item">
-                        <h3>Architecture Overview</h3>
-                        <p>System architecture, design patterns, and component structure</p>
-                        <a href="Architecture/">View Architecture →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>CLI Commands <span class="badge">NEW</span></h3>
-                        <p>Complete guide to command-line interface commands</p>
-                        <a href="CLI-Commands.md">View CLI Commands →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>CLI Commands Quick Reference</h3>
-                        <p>Quick reference guide for CLI commands</p>
-                        <a href="CLI-Commands-QuickReference.md">View Quick Reference →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>CLI Implementation Summary</h3>
-                        <p>Technical implementation details of CLI commands</p>
-                        <a href="CLI-Commands-Implementation-Summary.md">View Implementation →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>Performance Considerations <span class="badge">IMPORTANT</span></h3>
-                        <p>Performance optimization, caching strategies, and best practices</p>
-                        <a href="Performance-Considerations.rst">View Performance Guide →</a>
-                    </div>
+        <section class="section">
+            <span class="eyebrow">Extend</span>
+            <h2>Developer Documentation</h2>
+            <div class="doc-list">
+                <div class="card">
+                    <h3>Architecture Overview</h3>
+                    <p>System architecture, design patterns, and component structure</p>
+                    <a class="roll" href="Architecture/"><span><span>View Architecture</span><span aria-hidden="true">View Architecture</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>CLI Commands <span class="tag">NEW</span></h3>
+                    <p>Complete guide to command-line interface commands</p>
+                    <a class="roll" href="CLI-Commands.md"><span><span>View CLI Commands</span><span aria-hidden="true">View CLI Commands</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>CLI Commands Quick Reference</h3>
+                    <p>Quick reference guide for CLI commands</p>
+                    <a class="roll" href="CLI-Commands-QuickReference.md"><span><span>View Quick Reference</span><span aria-hidden="true">View Quick Reference</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>CLI Implementation Summary</h3>
+                    <p>Technical implementation details of CLI commands</p>
+                    <a class="roll" href="CLI-Commands-Implementation-Summary.md"><span><span>View Implementation</span><span aria-hidden="true">View Implementation</span></span></a>
+                </div>
+                <div class="card">
+                    <h3>Performance Considerations <span class="tag">IMPORTANT</span></h3>
+                    <p>Performance optimization, caching strategies, and best practices</p>
+                    <a class="roll" href="Performance-Considerations.rst"><span><span>View Performance Guide</span><span aria-hidden="true">View Performance Guide</span></span></a>
                 </div>
             </div>
+        </section>
 
-            <div class="section">
-                <h2>Additional Resources</h2>
-                <div class="doc-list">
-                    <div class="doc-item">
-                        <h3>📖 GitHub Repository</h3>
-                        <p>Source code, issue tracker, and contribution guidelines</p>
-                        <a href="https://github.com/lufox-digital/t3x-nr-temporal-cache" target="_blank">Visit GitHub →</a>
-                    </div>
-                    <div class="doc-item">
-                        <h3>🏠 Main Project</h3>
-                        <p>Return to the main development environment</p>
-                        <a href="https://temporal-cache.ddev.site/">Back to Main →</a>
-                    </div>
+        <section class="section">
+            <span class="eyebrow">More</span>
+            <h2>Additional Resources</h2>
+            <div class="doc-list">
+                <div class="card">
+                    <h3><span class="icon" aria-hidden="true">code</span>GitHub Repository</h3>
+                    <p>Source code, issue tracker, and contribution guidelines</p>
+                    <a class="roll" href="https://github.com/lufox-digital/t3x-nr-temporal-cache" target="_blank"><span><span>Visit GitHub</span><span aria-hidden="true">Visit GitHub</span></span></a>
+                </div>
+                <div class="card">
+                    <h3><span class="icon" aria-hidden="true">home</span>Main Project</h3>
+                    <p>Return to the main development environment</p>
+                    <a class="roll" href="https://temporal-cache.ddev.site/"><span><span>Back to Main</span><span aria-hidden="true">Back to Main</span></span></a>
                 </div>
             </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span class="logo"><svg role="img" aria-label="Lufox Digital GmbH" xmlns="http://www.w3.org/2000/svg" width="1340" height="335" viewBox="134.3 94.6 1340.4 335.4"><path fill="#FFFFFF" d="M220.4742,401.2969l32.4265,27.209c1.0806.9067,2.4461,1.4037,3.8567,1.4037h44.1891c1.4106,0,2.7761-.497,3.8567-1.4037l112.4702-94.3735c2.1456-1.8003.8725-5.2981-1.9284-5.2981h-111.8068c-1.4106,0-2.7761.497-3.8567,1.4037l-79.2073,66.4626c-1.4289,1.1989-1.4289,3.3973,0,4.5963h0Z"></path><path fill="#2563EB" d="M423.4276,97.6833c0-2.5488-2.9774-3.9365-4.9293-2.2974l-111.5565,93.6793c-1.0808.9077-2.4471,1.4052-3.8585,1.4052h-48.4146c-1.4114,0-2.7776-.4976-3.8585-1.4052l-111.5565-93.6793c-1.9519-1.6391-4.9293-.2515-4.9293,2.2974v228.5812c0,1.7736.7847,3.4562,2.1433,4.5963l57.9059,48.5887c1.1152.9359,2.7415.9359,3.8567,0l194.6676-163.345h-.0319l28.486-23.9026c1.3425-1.1264,2.0772-2.89,2.0752-4.9809l-.0172-17.6837h.0172v-71.854h.0004Z"></path><path fill="#FFFFFF" d="M557.3377,398.7805V132.1619h50.361v219.5899h114.7947v47.0287h-165.1559.0002Z"></path><path fill="#FFFFFF" d="M818.4426,399.3166c-15.0308,0-27.2824-2.5822-36.7484-7.7412-9.4708-5.1578-16.8384-11.6996-22.103-19.6204-5.268-7.9197-9.0263-16.1699-11.2731-24.7509-2.2499-8.5784-3.6119-16.4083-4.0832-23.4905-.4744-7.0798-.7101-12.2401-.7101-15.4805v-109.0837h48.9995v91.803c0,4.4416.2363,10.1117.7089,17.0111.4727,6.9019,1.9545,13.8319,4.4383,20.7906,2.4862,6.9612,6.5394,12.7805,12.1616,17.4603,5.6197,4.68,13.5821,7.0197,23.8792,7.0197,4.1403,0,8.5787-.6576,13.3144-1.9792,4.7313-1.3192,9.1695-3.8711,13.315-7.6513,4.1403-3.7802,7.5437-9.3597,10.2071-16.7403s3.994-17.069,3.994-29.0702l27.6958,13.3201c0,15.362-3.0796,29.7622-9.231,43.2015-6.1566,13.4407-15.4185,24.3004-27.7858,32.5808-12.3672,8.2802-27.9597,12.421-46.779,12.421v.0004h-.0002v-.0003ZM880.5786,399.2774v-66.1793h-6.0359v-133.4662h48.6444v199.6454h-42.6085Z"></path><path fill="#FFFFFF" d="M955.7965,239.0457v-38.8814h128.1254v38.8814h-128.1254ZM989.9674,398.7805v-195.6664c0-4.9697.1198-10.6071.3643-16.912.2408-6.3022,1.2418-12.667,3.0005-19.0943,1.7561-6.4239,5.0001-12.2429,9.7277-17.4573,6.0617-6.7877,12.6387-11.4245,19.7316-13.9107,7.0916-2.4837,13.97-3.8189,20.6393-4.0009,6.6653-.1816,12.3652-.273,17.093-.273h24.3672v40.0066h-22.5481c-7.7596,0-13.5201,1.9719-17.2758,5.9103-3.7596,3.9404-5.6379,8.6372-5.6379,14.093v207.3046h-49.4619Z"></path><path fill="#FFFFFF" d="M1185.7528,399.1749c-18.4122,0-34.5631-4.2092-48.4554-12.6227-13.8934-8.4146-24.7107-20.0291-32.4452-34.8444-7.7385-14.8117-11.6064-31.8438-11.6064-51.0972,0-19.4806,3.9525-36.6295,11.8601-51.4443,7.9052-14.8117,18.8069-26.3704,32.6991-34.6706,13.8934-8.3002,29.8752-12.4506,47.948-12.4506,18.4097,0,34.5902,4.2099,48.5411,12.6232,13.9486,8.4166,24.8208,20.0323,32.6144,34.8439,7.7936,14.8148,11.691,31.8474,11.691,51.0984,0,19.3673-3.9268,36.4581-11.7756,51.271-7.8512,14.8141-18.7505,26.3999-32.6991,34.757-13.951,8.3572-30.0739,12.5363-48.3719,12.5363h0ZM1185.7528,355.2527c14.7955,0,25.8381-5.1011,33.123-15.3033s10.9287-23.314,10.9287-39.339c0-16.6004-3.7014-29.8559-11.0978-39.7724-7.3989-9.9132-18.3829-14.8711-32.954-14.8711-10.0535,0-18.2982,2.3073-24.7365,6.9168-6.438,4.6127-11.2106,11.0102-14.3162,19.1948-3.1082,8.1864-4.6597,17.6974-4.6597,28.5319,0,16.7168,3.699,30.0012,11.0978,39.8581,7.3966,9.8557,18.2688,14.7842,32.6144,14.7842h.0002-.0001Z"></path><path fill="#FFFFFF" d="M1276.3661,398.7805l70.4316-100.4114-68.9718-98.2048h58.3899l39.4117,58.8492,38.6832-58.8492h58.3899l-68.9731,98.205,70.7974,100.4114h-58.3885l-40.5087-61.0568-40.8717,61.0568h-58.3899v-.0002Z"></path></svg></span>
+            <p class="line">DDEV Development Environment</p>
+            <p class="legal">
+                <span>Developed by <a href="https://www.lufox.de/" target="_blank">Lufox Digital GmbH</a></span>
+                <a href="https://www.lufox.de/impressum/" target="_blank">Impressum</a>
+                <a href="https://www.lufox.de/datenschutz/" target="_blank">Datenschutz</a>
+            </p>
         </div>
-
-        <div class="footer">
-            <p>Developed by <a href="https://www.lufox.de/" target="_blank">Lufox Digital GmbH</a></p>
-            <p style="margin-top:10px;opacity:.8">DDEV Development Environment</p>
-        </div>
-    </div>
+    </footer>
 </body>
 </html>
